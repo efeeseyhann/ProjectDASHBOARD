@@ -2,12 +2,12 @@
 
 // State Management
 const API_URL = 'http://localhost/ProjectDASHBOARD/api/tasks.php';
+window.currentUserRole = 'admin'; /* TODO: Change to 'member' to test member view */
 let tasks = [];
 let currentFilter = 'Tümü';
 let currentStatusFilter = 'ongoing';
 let editingTaskId = null;
 let statusChangeTaskId = null;
-let deletingTaskId = null;
 
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', function () {
@@ -30,12 +30,10 @@ async function loadTasksFromAPI() {
         tasks = await response.json();
     } catch (error) {
         console.error('Error loading tasks:', error);
-        // Fallback or empty state could be handled here
         tasks = [];
     }
 }
 
-// NOTE: sanitizeString is handled by PHP now, but kept if needed for UI input
 function sanitizeString(str) {
     if (!str) return '';
     return str
@@ -44,20 +42,14 @@ function sanitizeString(str) {
         .replace(/Ã/g, '');
 }
 
-// Save is now individual Update/Create calls, removed generic saveTasksToStorage
-
-
 // Setup Event Listeners
 function setupEventListeners() {
     // 1. Status Cards
     const statusCards = document.querySelectorAll('.status-card');
     statusCards.forEach(card => {
         card.addEventListener('click', function () {
-            // Update active state
             statusCards.forEach(c => c.classList.remove('active'));
             this.classList.add('active');
-
-            // Update filter
             currentStatusFilter = this.getAttribute('data-status-filter');
             renderTasks();
         });
@@ -67,11 +59,8 @@ function setupEventListeners() {
     const deptButtons = document.querySelectorAll('.department-filter');
     deptButtons.forEach(button => {
         button.addEventListener('click', function () {
-            // Update active state
             deptButtons.forEach(b => b.classList.remove('active'));
             this.classList.add('active');
-
-            // Update filter
             currentFilter = this.getAttribute('data-department');
             renderTasks();
         });
@@ -96,12 +85,6 @@ function setupEventListeners() {
     const taskForm = document.getElementById('taskForm');
     if (taskForm) taskForm.addEventListener('submit', handleTaskFormSubmit);
 
-    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
-    if (confirmDeleteBtn) confirmDeleteBtn.addEventListener('click', confirmDelete);
-
-    const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
-    if (cancelDeleteBtn) cancelDeleteBtn.addEventListener('click', closeDeleteModal);
-
     // Date Constraint
     const startDateInput = document.getElementById('taskDeadlineStart');
     const endDateInput = document.getElementById('taskDeadlineEnd');
@@ -120,10 +103,8 @@ function renderTasks() {
     const container = document.getElementById('taskListContainer');
     if (!container) return;
 
-    // 1. Calculate Counts for Cards (Global stats before filtering)
     calculateAndRenderCounts();
 
-    // 2. Filter Tasks
     const searchInput = document.getElementById('taskSearchInput');
     const searchQuery = searchInput ? searchInput.value.toLowerCase().trim() : '';
 
@@ -148,28 +129,23 @@ function renderTasks() {
     const sevenDaysFromNow = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
 
     if (currentStatusFilter === 'ongoing') {
-        // Show all active tasks (not completed)
-        filteredTasks = filteredTasks.filter(task => task.status !== 'Tamamlandı');
+        filteredTasks = filteredTasks.filter(task => task.status !== 'done');
     } else if (currentStatusFilter === 'upcoming') {
-        // Due within 7 days AND not completed
         filteredTasks = filteredTasks.filter(task =>
-            task.status !== 'Tamamlandı' &&
+            task.status !== 'done' &&
             task.deadlineEnd >= today &&
             task.deadlineEnd <= sevenDaysFromNow
         );
     } else if (currentStatusFilter === 'overdue') {
-        // Due date passed AND not completed
         filteredTasks = filteredTasks.filter(task =>
-            task.status !== 'Tamamlandı' &&
+            task.status !== 'done' &&
             task.deadlineEnd < today
         );
     }
 
-    // Update list count
     const taskCountEl = document.getElementById('taskCount');
     if (taskCountEl) taskCountEl.textContent = `${filteredTasks.length} Görev`;
 
-    // 3. Render
     if (filteredTasks.length === 0) {
         container.innerHTML = `
             <div class="h-64 flex flex-col items-center justify-center text-center opacity-50">
@@ -181,17 +157,26 @@ function renderTasks() {
     }
 
     container.innerHTML = filteredTasks.map((task, index) => {
-        const isLastOne = index === filteredTasks.length - 1;
         const deptIcon = getDepartmentIcon(task.department);
+        const isProgress = task.type === 'progress';
+
+        // Dynamic colors for progress tasks
+        const cardBgClass = isProgress ? 'bg-indigo-900/40 hover:bg-indigo-900/60' : 'bg-slate-800/30 hover:bg-slate-800/60';
+        const cardBorderClass = isProgress ? 'border-indigo-500/50 hover:border-indigo-400' : 'border-slate-700/50 hover:border-slate-600';
+        const iconBgClass = isProgress ? 'bg-indigo-950 border-indigo-500/50' : 'bg-[#0f172a] border-slate-700/50';
+        const iconHoverColorClass = isProgress ? 'group-hover:text-indigo-400' : 'group-hover:text-primary';
+        const titleHoverClass = isProgress ? 'group-hover:text-indigo-400' : 'group-hover:text-primary';
+
+        const typeBadge = isProgress ? `<span class="badge bg-indigo-500/20 text-indigo-400 border-indigo-500/30 text-[10px] ml-2 px-2 py-0.5 whitespace-nowrap align-middle"><span class="material-symbols-outlined text-[12px] align-middle mr-1">trending_up</span>Progress (${getDisplaySize(task.size)})</span>` : `<span class="badge bg-slate-700/50 text-slate-400 text-[10px] ml-2 px-2 py-0.5 whitespace-nowrap align-middle">${getDisplaySize(task.size)}</span>`;
 
         return `
-            <div class="group relative bg-slate-800/30 hover:bg-slate-800/60 border border-slate-700/50 hover:border-slate-600 rounded-xl p-4 transition-all duration-300 animate-slide-in cursor-pointer mb-2"
+            <div class="group relative ${cardBgClass} border ${cardBorderClass} rounded-xl p-4 transition-all duration-300 animate-slide-in cursor-pointer mb-2"
                 onclick="openTaskDetail('${task.id}')"
                 style="animation-delay: ${index * 50}ms">
                 
                 <div class="flex items-center gap-4">
                     <!-- Icon Box -->
-                    <div class="shrink-0 p-3 rounded-xl bg-[#0f172a] border border-slate-700/50 group-hover:border-primary/30 group-hover:scale-105 transition-all text-gray-400 group-hover:text-primary">
+                    <div class="shrink-0 p-3 rounded-xl ${iconBgClass} group-hover:border-primary/30 group-hover:scale-105 transition-all text-gray-400 ${iconHoverColorClass}">
                         <span class="material-symbols-outlined text-2xl">${deptIcon}</span>
                     </div>
 
@@ -199,8 +184,9 @@ function renderTasks() {
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center justify-between gap-4">
                             <div>
-                                <h4 class="text-white font-bold text-lg mb-1 group-hover:text-primary transition-colors truncate pr-2 leading-tight">
+                                <h4 class="text-white font-bold text-lg mb-1 ${titleHoverClass} transition-colors truncate pr-2 leading-tight flex items-center">
                                     ${escapeHtml(task.title)}
+                                    ${typeBadge}
                                 </h4>
                                 <div class="flex items-center gap-3 text-xs">
                                     <span class="text-slate-400 flex items-center gap-1">
@@ -221,17 +207,13 @@ function renderTasks() {
                                         class="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-300 hover:text-white transition-colors border border-slate-600 shadow-lg" title="Düzenle">
                                         <span class="material-symbols-outlined text-lg">edit</span>
                                     </button>
-                                    <button onclick="event.stopPropagation(); openDeleteModal('${task.id}')" 
-                                        class="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-500 hover:text-red-400 transition-colors border border-red-500/20 shadow-lg" title="Sil">
-                                        <span class="material-symbols-outlined text-lg">delete</span>
-                                    </button>
                                 </div>
 
                                 <!-- Badges -->
                                 <div class="flex flex-col items-end gap-2">
                                     <span onclick="event.stopPropagation(); openStatusSelectModal('${task.id}')" 
-                                        class="badge ${getStatusBadgeClass(task.status)} text-xs py-1.5 px-3 cursor-pointer hover:scale-105 transition-transform shadow-sm hover:shadow-md border border-white/5">
-                                        ${task.status}
+                                        class="badge ${getStatusBadgeClass(task.status)} ${task.status === 'pending_approval' ? 'animate-pulse' : ''} text-xs py-1.5 px-3 cursor-pointer hover:scale-105 transition-transform shadow-sm hover:shadow-md border border-white/5">
+                                        ${getDisplayStatus(task.status)}
                                     </span>
                                     <span class="badge ${getDepartmentBadgeClass(task.department)} text-xs py-1.5 px-3 opacity-90">
                                         ${task.department}
@@ -251,17 +233,16 @@ function calculateAndRenderCounts() {
     const today = new Date().toISOString().split('T')[0];
     const sevenDaysFromNow = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
 
-    // Assuming ongoing = not completed
-    const ongoingCount = tasks.filter(t => t.status !== 'Tamamlandı').length;
+    const ongoingCount = tasks.filter(t => t.status !== 'done').length;
 
     const upcomingCount = tasks.filter(t =>
-        t.status !== 'Tamamlandı' &&
+        t.status !== 'done' &&
         t.deadlineEnd >= today &&
         t.deadlineEnd <= sevenDaysFromNow
     ).length;
 
     const overdueCount = tasks.filter(t =>
-        t.status !== 'Tamamlandı' &&
+        t.status !== 'done' &&
         t.deadlineEnd < today
     ).length;
 
@@ -302,7 +283,6 @@ function getDepartmentIcon(dept) {
 
 // Helper: Setup Filter Styles and Animations
 function setupFilterStyles() {
-    // We can add simple animation styles here
     const style = document.createElement('style');
     style.textContent = `
         @keyframes slideIn {
@@ -318,21 +298,19 @@ function setupFilterStyles() {
             box-shadow: 0 0 15px rgba(0,0,0,0.3);
             transform: translateY(-2px);
         }
-        /* Color handling for active cards handled via JS toggling classes or CSS specifics */
         .status-card[data-status-filter="ongoing"].active {
-            border-color: #3b82f6; /* blue-500 */
+            border-color: #3b82f6; 
             background: linear-gradient(145deg, rgba(59,130,246,0.1), rgba(15,23,42,1));
         }
         .status-card[data-status-filter="upcoming"].active {
-            border-color: #f97316; /* orange-500 */
+            border-color: #f97316; 
             background: linear-gradient(145deg, rgba(249,115,22,0.1), rgba(15,23,42,1));
         }
         .status-card[data-status-filter="overdue"].active {
-            border-color: #ef4444; /* red-500 */
+            border-color: #ef4444; 
             background: linear-gradient(145deg, rgba(239,68,68,0.1), rgba(15,23,42,1));
         }
         
-        /* Department Filter Active Styling */
         .department-filter.active {
             color: #fff;
             background-color: #334155;
@@ -349,7 +327,7 @@ function setupFilterStyles() {
 
 // Function to handle opening the detail modal (Read Only)
 function openTaskDetail(taskId) {
-    const task = tasks.find(t => t.id === taskId);
+    const task = tasks.find(t => t.id == taskId);
     if (!task) return;
 
     document.getElementById('detailTitle').textContent = task.title;
@@ -361,7 +339,7 @@ function openTaskDetail(taskId) {
 
     const statusEl = document.getElementById('detailStatus');
     statusEl.className = `badge ${getStatusBadgeClass(task.status)}`;
-    statusEl.textContent = task.status;
+    statusEl.textContent = getDisplayStatus(task.status);
 
     document.getElementById('detailDates').textContent = `${formatDate(task.deadlineStart)} - ${formatDate(task.deadlineEnd)}`;
 
@@ -376,11 +354,18 @@ function openTaskDetail(taskId) {
         setTimeout(() => openEditTaskModal(taskId), 300);
     };
 
-    const deleteBtn = document.getElementById('detailDeleteBtn');
-    deleteBtn.onclick = function () {
-        closeTaskDetail();
-        setTimeout(() => openDeleteModal(taskId), 300);
-    };
+    const approveBtn = document.getElementById('detailApproveBtn');
+    if (approveBtn) {
+        if (task.status === 'pending_approval' && window.currentUserRole === 'admin') {
+            approveBtn.classList.remove('hidden');
+            approveBtn.onclick = function () {
+                updateTaskStatusDirect(taskId, 'done');
+                closeTaskDetail();
+            };
+        } else {
+            approveBtn.classList.add('hidden');
+        }
+    }
 
     const modal = document.getElementById('taskDetailModal');
     if (modal) {
@@ -429,6 +414,27 @@ document.addEventListener('click', function (e) {
 function openStatusSelectModal(taskId) {
     statusChangeTaskId = taskId;
     const modal = document.getElementById('statusSelectModal');
+    const container = document.getElementById('statusButtonsContainer');
+
+    if (container) {
+        container.innerHTML = `
+            <button onclick="updateTaskStatus('active')" class="w-full p-4 rounded-xl border border-blue-500/20 bg-blue-500/10 hover:bg-blue-500/20 text-blue-500 font-bold transition-all flex items-center justify-center gap-2 group">
+                <span class="material-symbols-outlined group-hover:scale-110 transition-transform">autorenew</span>
+                Aktif
+            </button>
+            <button onclick="updateTaskStatus('pending_approval')" class="w-full p-4 rounded-xl border border-orange-500/20 bg-orange-500/10 hover:bg-orange-500/20 text-orange-500 font-bold transition-all flex items-center justify-center gap-2 group">
+                <span class="material-symbols-outlined group-hover:scale-110 transition-transform">hourglass_empty</span>
+                Onay Bekliyor
+            </button>
+            ${window.currentUserRole === 'admin' ? `
+            <button onclick="updateTaskStatus('done')" class="w-full p-4 rounded-xl border border-emerald-400/20 bg-emerald-400/10 hover:bg-emerald-400/20 text-emerald-400 font-bold transition-all flex items-center justify-center gap-2 group">
+                <span class="material-symbols-outlined group-hover:scale-110 transition-transform">verified</span>
+                Tamamlandı (Onayla)
+            </button>
+            ` : ''}
+        `;
+    }
+
     if (modal) {
         modal.classList.remove('hidden');
         document.body.classList.add('no-scroll');
@@ -454,9 +460,14 @@ function closeStatusSelectModal() {
     statusChangeTaskId = null;
 }
 
+async function updateTaskStatusDirect(taskId, newStatus) {
+    statusChangeTaskId = taskId;
+    await updateTaskStatus(newStatus);
+}
+
 async function updateTaskStatus(newStatus) {
     if (statusChangeTaskId) {
-        const task = tasks.find(t => t.id == statusChangeTaskId); // Ensure loose equality for ID
+        const task = tasks.find(t => t.id == statusChangeTaskId);
         if (task) {
             try {
                 const response = await fetch(API_URL, {
@@ -466,12 +477,12 @@ async function updateTaskStatus(newStatus) {
                 });
 
                 if (response.ok) {
-                    task.status = newStatus; // Optimistic update
+                    task.status = newStatus;
                     renderTasks();
                     const detailStatus = document.getElementById('detailStatus');
                     if (detailStatus && !document.getElementById('taskDetailModal').classList.contains('hidden')) {
                         detailStatus.className = `badge ${getStatusBadgeClass(newStatus)}`;
-                        detailStatus.textContent = newStatus;
+                        detailStatus.textContent = getDisplayStatus(newStatus);
                     }
                 }
             } catch (error) {
@@ -495,6 +506,8 @@ function openCreateTaskModal() {
     document.getElementById('taskDeadlineStart').min = today;
     document.getElementById('taskDeadlineEnd').value = today;
     document.getElementById('taskDeadlineEnd').min = today;
+    document.getElementById('taskStatus').value = 'active';
+    document.getElementById('taskType').value = 'normal';
 
     const modal = document.getElementById('taskModal');
     if (modal) {
@@ -506,7 +519,7 @@ function openCreateTaskModal() {
 
 function openEditTaskModal(taskId) {
     editingTaskId = taskId;
-    const task = tasks.find(t => t.id === taskId);
+    const task = tasks.find(t => t.id == taskId);
     if (!task) return;
 
     const titleElement = document.getElementById('taskModalTitle');
@@ -515,10 +528,10 @@ function openEditTaskModal(taskId) {
     document.getElementById('taskDescription').value = task.description;
     document.getElementById('taskDepartment').value = task.department;
     document.getElementById('taskStatus').value = task.status;
+    document.getElementById('taskType').value = task.type || 'normal';
     document.getElementById('taskDeadlineStart').value = task.deadlineStart;
     document.getElementById('taskDeadlineEnd').value = task.deadlineEnd;
 
-    // Assigned To
     const assignedSelect = document.getElementById('taskAssignedTo');
     Array.from(assignedSelect.options).forEach(option => {
         option.selected = task.assignedTo.includes(option.value);
@@ -547,7 +560,8 @@ function handleTaskFormSubmit(event) {
     const title = document.getElementById('taskTitle').value.trim();
     const description = document.getElementById('taskDescription').value.trim();
     const department = document.getElementById('taskDepartment').value;
-    const status = document.getElementById('taskStatus').value;
+    const status = document.getElementById('taskStatus').value || 'active';
+    const type = document.getElementById('taskType').value;
     const deadlineStart = document.getElementById('taskDeadlineStart').value;
     const deadlineEnd = document.getElementById('taskDeadlineEnd').value;
     const assignedSelect = document.getElementById('taskAssignedTo');
@@ -559,7 +573,7 @@ function handleTaskFormSubmit(event) {
     }
 
     const taskData = {
-        title, description, assignedTo, department, status, deadlineStart, deadlineEnd
+        title, description, assignedTo, department, status, deadlineStart, deadlineEnd, type
     };
 
     if (editingTaskId) {
@@ -567,7 +581,6 @@ function handleTaskFormSubmit(event) {
     } else {
         createTask(taskData);
     }
-    closeTaskModal();
 }
 
 async function createTask(taskData) {
@@ -578,15 +591,19 @@ async function createTask(taskData) {
             body: JSON.stringify(taskData)
         });
 
+        const result = await response.json();
+
         if (response.ok) {
-            const result = await response.json();
             await loadTasksFromAPI();
             renderTasks();
+            closeTaskModal();
         } else {
-            console.error('API Error:', await response.text());
+            console.error('API Error:', result);
+            alert('Hata: ' + (result.error || 'Bilinmeyen bir hata oluştu.'));
         }
     } catch (error) {
         console.error('Error creating task:', error);
+        alert('Görev oluşturulamadı.');
     }
 }
 
@@ -598,54 +615,19 @@ async function updateTask(taskId, taskData) {
             body: JSON.stringify({ id: taskId, ...taskData })
         });
 
+        const result = await response.json();
+
         if (response.ok) {
             await loadTasksFromAPI();
             renderTasks();
+            closeTaskModal();
+        } else {
+            console.error('Error updating task:', result);
+            alert('Görev güncellenemedi: ' + (result.error || ''));
         }
     } catch (error) {
         console.error('Error updating task:', error);
         alert('Görev güncellenemedi.');
-    }
-}
-
-function openDeleteModal(taskId) {
-    deletingTaskId = taskId;
-    const modal = document.getElementById('deleteModal');
-    if (modal) {
-        modal.style.display = 'flex';
-        document.body.classList.add('no-scroll');
-        setTimeout(() => modal.classList.add('active'), 10);
-    }
-}
-
-function closeDeleteModal() {
-    const modal = document.getElementById('deleteModal');
-    if (modal) {
-        modal.classList.remove('active');
-        document.body.classList.remove('no-scroll');
-        setTimeout(() => modal.style.display = 'none', 300);
-    }
-    deletingTaskId = null;
-}
-
-function confirmDelete() {
-    if (deletingTaskId) deleteTask(deletingTaskId);
-    closeDeleteModal();
-}
-
-async function deleteTask(taskId) {
-    try {
-        const response = await fetch(`${API_URL}?id=${taskId}`, {
-            method: 'DELETE'
-        });
-
-        if (response.ok) {
-            tasks = tasks.filter(t => t.id != taskId); // Optimistic removal
-            renderTasks();
-        }
-    } catch (error) {
-        console.error('Error deleting task:', error);
-        alert('Görev silinemedi.');
     }
 }
 
@@ -677,13 +659,29 @@ function getDepartmentBadgeClass(department) {
     return classMap[department] || 'badge-secondary';
 }
 
+function getDisplayStatus(status) {
+    const map = {
+        'active': 'Aktif',
+        'pending_approval': 'Onay Bekliyor',
+        'done': 'Tamamlandı'
+    };
+    return map[status] || status;
+}
+
+function getDisplaySize(size) {
+    const map = {
+        'small': 'Küçük',
+        'medium': 'Orta',
+        'big': 'Büyük'
+    };
+    return map[size] || size;
+}
+
 function getStatusBadgeClass(status) {
     const classMap = {
-        'Beklemede': 'badge-pending',
-        'Bekliyor': 'badge-warning',
-        'Onaylandı': 'badge-approved',
-        'Devam Ediyor': 'badge-in-progress',
-        'Tamamlandı': 'badge-success'
+        'active': 'badge-in-progress',
+        'pending_approval': 'badge-warning',
+        'done': 'badge-success'
     };
     return classMap[status] || 'badge-secondary';
 }
