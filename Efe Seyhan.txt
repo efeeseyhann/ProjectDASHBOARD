@@ -1,0 +1,16 @@
+Görev Düzenleme ve Yönetim Sayfası
+Bu sayfa, takım içerisindeki görevlerin oluşturulması, görüntülenmesi, düzenlenmesi ve silinmesi için kullanılan merkezi görev yönetim alanıdır. Sayfanın sorumlusu Efe Seyhan’dır. Sayfanın temel amacı; görevlerin hangi bölümde yer aldığını, kimlere verildiğini, mevcut durumunu ve teslim tarihlerini tek bir ekranda düzenli ve anlaşılır biçimde takip etmektir.
+
+Sayfanın en üst kısmında “Görev Ekle” butonu yer alır. Bu buton, yeni bir görev oluşturmak için kullanılır. Görev ekleme işlemi başlatıldığında açılan görev kartı içerisinde; görevin verileceği kişi veya kişiler, görev açıklaması, görevin durumu, teslim tarih aralığı ve görevin ait olduğu bölüm bilgileri kullanıcı tarafından seçilir. Girilen bilgiler kaydedildiğinde görev sisteme eklenir ve görev listesinde görüntülenmeye başlar.
+
+“Görev Ekle” butonunun hemen altında, görevlerin ait olduğu çalışma alanlarını temsil eden PR, Yazılım, Mekanik ve Elektrik bölümleri yer alır. Bu bölümler, görevlerin hangi takıma ait olduğunu göstermek ve gerektiğinde görsel ayrım veya filtreleme sağlamak amacıyla kullanılır. Görev oluşturulurken seçilen bölüm bilgisi, bu alanda görevle ilişkilendirilir.
+
+Bölüm alanının altında, sistemde eklenmiş olan tüm görevler liste görünümü (list view) şeklinde sıralanır. Görevler modern, sade ve düzenli bir tasarım ile alt alta listelenir; görevler arasında gözü rahatsız etmeyen, dengeli boşluklar bulunur ve sayfa genelinde temiz bir görünüm korunur.
+
+Görev listesi, örnek olarak 1., 2., 3. görev şeklinde sıralı biçimde gösterilir. Her görev satırının sağ tarafında, yalnızca o göreve ait olacak şekilde “Düzenle” ve “Sil” butonları bulunur. Kullanıcı hangi görevin butonuna tıklarsa, yalnızca o görevin verileri işleme alınır.
+
+Kullanıcı bir görevin “Düzenle” butonuna bastığında, seçilen görevin tüm bilgileri açılan görev kartı içerisine yüklenir. Örneğin kullanıcı 2. görevin düzenleme butonuna tıkladıysa, yalnızca 2. göreve ait kişi bilgileri, görev açıklaması, durum, tarih aralığı ve bölüm bilgileri düzenleme alanında görüntülenir. Yapılan değişiklikler “Kaydet” butonu ile güncellenir, “İptal Et” butonu ile değişiklik yapılmadan çıkılır.
+
+“Sil” butonuna basıldığında ise kullanıcıya silme işlemi için bir onay mesajı gösterilir. Onay verilmesi durumunda yalnızca seçilen görev sistemden kalıcı olarak silinir.
+
+Kullanıcı ayrıca görev listesindeki herhangi bir görevin üzerine tıkladığında, görev kart yapısında açılarak yalnızca görüntüleme amacıyla incelenebilir. Bu yapı, görevlerin hızlıca gözlemlenmesini ve gerektiğinde kolayca düzenlenmesini sağlar.

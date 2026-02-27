@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Satın Alma - FRC Paneli</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols_Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="assets/css/shared.css" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3abff8",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#020617",
+                        "card-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-active { border-left: 3px solid #3abff8; background-color: rgba(58, 191, 248, 0.1); }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex">
+    <aside class="w-64 fixed inset-y-0 left-0 bg-[#020617] border-r border-slate-800 flex flex-col z-50">
+        <div class="p-6 flex items-center gap-3">
+            <div class="size-8 bg-primary rounded-lg flex items-center justify-center">
+                <span class="material-symbols-outlined text-background-dark font-bold">precision_manufacturing</span>
+            </div>
+            <div>
+                <h1 class="text-white text-sm font-bold leading-none">FRC Paneli</h1>
+                <p class="text-slate-400 text-[10px] mt-1 uppercase tracking-wider font-semibold">Takım 1234 • Phoenix
+                </p>
+            </div>
+        </div>
+        <nav class="flex-1 px-3 space-y-1 mt-4">
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="index.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-medium">Genel Görünüm</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="tasks.html">
+                <span class="material-symbols-outlined">assignment</span>
+                <span class="text-sm font-medium">Görevler</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="attendance.html">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-medium">Katılım</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="weekly-tracking.html">
+                <span class="material-symbols-outlined">timeline</span>
+                <span class="text-sm font-medium">Haftalık Takip</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="team-management.html">
+                <span class="material-symbols-outlined">settings_accessibility</span>
+                <span class="text-sm font-medium">Takım Yönetimi</span>
+            </a>
+            <a class="sidebar-active flex items-center gap-3 px-3 py-3 rounded-r-lg text-primary"
+                href="purchasing.html">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="text-sm font-medium">Satın Alma</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-800">
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="#">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="text-sm font-medium">Ayarlar</span>
+            </a>
+        </div>
+    </aside>
+    <main class="ml-64 flex-1 flex flex-col min-h-screen">
+        <header
+            class="h-16 border-b border-slate-800 bg-[#0F172A]/80 backdrop-blur-md sticky top-0 z-40 px-8 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <h2 class="text-lg font-bold text-white">Satın Alma</h2>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-primary transition-colors relative">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span
+                        class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-slate-900"></span>
+                </button>
+                <div class="h-8 w-[1px] bg-slate-800 mx-2"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <p class="text-xs font-bold text-white">Metehan S.</p>
+                        <p class="text-[10px] text-slate-400">Baş Mühendis</p>
+                    </div>
+                    <div class="size-9 rounded-full bg-slate-700 border border-slate-600 bg-cover bg-center"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBenPorFO_nrDIuX37L768Yol8MuhY0A5MiyLeHdGUxSbYQB7tGr7ZtR-wQiiqTQHRlzDkc58yaZeKaYQqu7LQUAydBJeWNHeiCTnQjCgxX7lBS99-R5tRZTAR56m_0D8aWPv6PNkkxfPfhq3AY3XEcOqRuNAmiEZsxmzvuxN5OLtOCPEaxghqZuExxQbZu85TITFNA3JMLGNPuDakBMotw2ryfIvHYQrGWDOvSh2jdj0gNUUAHMCJxL9Gkya1WRfzVLxLe6RMlPHfI');">
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="p-8 space-y-6 max-w-[1400px] mx-auto w-full">
+            <!-- Budget Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-card-dark border border-slate-800 p-6 rounded-xl">
+                    <p class="text-slate-400 text-xs font-semibold uppercase tracking-widest">Toplam Bütçe</p>
+                    <div class="flex items-baseline gap-2 mt-2">
+                        <span class="text-4xl font-black text-white">$5,000</span>
+                    </div>
+                    <p class="text-slate-500 text-xs mt-2">Sezon bütçesi</p>
+                </div>
+                <div class="bg-card-dark border border-slate-800 p-6 rounded-xl">
+                    <p class="text-slate-400 text-xs font-semibold uppercase tracking-widest">Harcanan</p>
+                    <div class="flex items-baseline gap-2 mt-2">
+                        <span class="text-4xl font-black text-amber-400">$3,800</span>
+                        <span class="text-slate-500 text-sm font-medium">76%</span>
+                    </div>
+                    <div class="progress-bar mt-3">
+                        <div class="progress-bar-fill bg-amber-500" style="width: 76%"></div>
+                    </div>
+                </div>
+                <div class="bg-card-dark border border-slate-800 p-6 rounded-xl">
+                    <p class="text-slate-400 text-xs font-semibold uppercase tracking-widest">Kalan Bütçe</p>
+                    <div class="flex items-baseline gap-2 mt-2">
+                        <span class="text-4xl font-black text-emerald-400">$1,200</span>
+                        <span class="text-slate-500 text-sm font-medium">24%</span>
+                    </div>
+                    <p class="text-slate-500 text-xs mt-2">Kullanılabilir</p>
+                </div>
+                <div class="bg-card-dark border border-slate-800 p-6 rounded-xl">
+                    <p class="text-slate-400 text-xs font-semibold uppercase tracking-widest">Bekleyen Talepler</p>
+                    <div class="flex items-baseline gap-2 mt-2">
+                        <span class="text-4xl font-black text-primary">$450</span>
+                        <span class="text-slate-500 text-sm font-medium">4 talep</span>
+                    </div>
+                    <p class="text-slate-500 text-xs mt-2">Onay bekleniyor</p>
+                </div>
+            </div>
+
+            <!-- Filters & Add Button -->
+            <div
+                class="bg-card-dark border border-slate-800 rounded-xl p-5 flex flex-wrap gap-4 items-center justify-between">
+                <div class="flex gap-2">
+                    <button
+                        class="px-4 py-2 bg-primary/20 text-primary font-semibold text-sm rounded-lg border border-primary">
+                        Tümü
+                    </button>
+                    <button
+                        class="px-4 py-2 bg-slate-800 text-slate-400 font-semibold text-sm rounded-lg hover:bg-slate-700">
+                        Talep Edildi
+                    </button>
+                    <button
+                        class="px-4 py-2 bg-slate-800 text-slate-400 font-semibold text-sm rounded-lg hover:bg-slate-700">
+                        Onaylandı
+                    </button>
+                    <button
+                        class="px-4 py-2 bg-slate-800 text-slate-400 font-semibold text-sm rounded-lg hover:bg-slate-700">
+                        Sipariş Verildi
+                    </button>
+                    <button
+                        class="px-4 py-2 bg-slate-800 text-slate-400 font-semibold text-sm rounded-lg hover:bg-slate-700">
+                        Teslim Alındı
+                    </button>
+                </div>
+                <button onclick="openModal('newPurchaseModal')"
+                    class="px-6 py-2 bg-primary text-background-dark font-bold rounded-lg hover:bg-cyan-400 transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+                    Yeni Talep
+                </button>
+            </div>
+
+            <!-- Purchase Requests Table -->
+            <div class="bg-card-dark border border-slate-800 rounded-xl overflow-hidden">
+                <table class="data-table w-full">
+                    <thead>
+                        <tr>
+                            <th>Parça Adı</th>
+                            <th>Tedarikçi</th>
+                            <th>Adet</th>
+                            <th>Birim Fiyat</th>
+                            <th>Toplam</th>
+                            <th>Durum</th>
+                            <th>Talep Eden</th>
+                            <th class="text-right">Tarih</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <p class="text-sm font-medium text-white">NEO Brushless Motor</p>
+                                <p class="text-xs text-slate-500 mt-1">REV Robotics - REV-21-1650</p>
+                            </td>
+                            <td class="text-sm text-slate-400">REV Robotics</td>
+                            <td class="text-sm font-semibold text-white">4</td>
+                            <td class="text-sm text-slate-400">$45.00</td>
+                            <td class="text-sm font-bold text-white">$180.00</td>
+                            <td><span class="badge badge-approved">Teslim Alındı</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-slate-700"></div>
+                                    <span class="text-sm">Burak T.</span>
+                                </div>
+                            </td>
+                            <td class="text-sm text-slate-400 text-right">28 Ocak</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p class="text-sm font-medium text-white">LimeLight 2+ Vision Camera</p>
+                                <p class="text-xs text-slate-500 mt-1">Limelight - LL2+</p>
+                            </td>
+                            <td class="text-sm text-slate-400">Limelight</td>
+                            <td class="text-sm font-semibold text-white">1</td>
+                            <td class="text-sm text-slate-400">$399.99</td>
+                            <td class="text-sm font-bold text-white">$399.99</td>
+                            <td><span class="badge badge-warning">Sipariş Verildi</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-slate-700"></div>
+                                    <span class="text-sm">Zeynep A.</span>
+                                </div>
+                            </td>
+                            <td class="text-sm text-slate-400 text-right">30 Ocak</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p class="text-sm font-medium text-white">Chain #25 (10 feet)</p>
+                                <p class="text-xs text-slate-500 mt-1">McMaster-Carr - 6261K164</p>
+                            </td>
+                            <td class="text-sm text-slate-400">McMaster-Carr</td>
+                            <td class="text-sm font-semibold text-white">2</td>
+                            <td class="text-sm text-slate-400">$18.50</td>
+                            <td class="text-sm font-bold text-white">$37.00</td>
+                            <td><span class="badge badge-approved">Onaylandı</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-slate-700"></div>
+                                    <span class="text-sm">Ali K.</span>
+                                </div>
+                            </td>
+                            <td class="text-sm text-slate-400 text-right">1 Şubat</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p class="text-sm font-medium text-white">Pneumatic Cylinder (2" stroke)</p>
+                                <p class="text-xs text-slate-500 mt-1">Bimba - SR-092-DXP</p>
+                            </td>
+                            <td class="text-sm text-slate-400">Bimba</td>
+                            <td class="text-sm font-semibold text-white">3</td>
+                            <td class="text-sm text-slate-400">$85.00</td>
+                            <td class="text-sm font-bold text-white">$255.00</td>
+                            <td><span class="badge badge-pending">Talep Edildi</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-slate-700"></div>
+                                    <span class="text-sm">Cem Y.</span>
+                                </div>
+                            </td>
+                            <td class="text-sm text-slate-400 text-right">1 Şubat</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p class="text-sm font-medium text-white">Aluminum Sheet (4x8 ft, 0.063")</p>
+                                <p class="text-xs text-slate-500 mt-1">Online Metals - 6061-T6</p>
+                            </td>
+                            <td class="text-sm text-slate-400">Online Metals</td>
+                            <td class="text-sm font-semibold text-white">1</td>
+                            <td class="text-sm text-slate-400">$125.00</td>
+                            <td class="text-sm font-bold text-white">$125.00</td>
+                            <td><span class="badge badge-pending">Talep Edildi</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-slate-700"></div>
+                                    <span class="text-sm">Burak T.</span>
+                                </div>
+                            </td>
+                            <td class="text-sm text-slate-400 text-right">31 Ocak</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p class="text-sm font-medium text-white">Battery - 12V 18Ah</p>
+                                <p class="text-xs text-slate-500 mt-1">AndyMark - am-3613</p>
+                            </td>
+                            <td class="text-sm text-slate-400">AndyMark</td>
+                            <td class="text-sm font-semibold text-white">2</td>
+                            <td class="text-sm text-slate-400">$95.00</td>
+                            <td class="text-sm font-bold text-white">$190.00</td>
+                            <td><span class="badge badge-warning">Sipariş Verildi</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-slate-700"></div>
+                                    <span class="text-sm">Deniz S.</span>
+                                </div>
+                            </td>
+                            <td class="text-sm text-slate-400 text-right">29 Ocak</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p class="text-sm font-medium text-white">Polycarbonate Sheet (Clear, 12x24")</p>
+                                <p class="text-xs text-slate-500 mt-1">McMaster-Carr - 8574K171</p>
+                            </td>
+                            <td class="text-sm text-slate-400">McMaster-Carr</td>
+                            <td class="text-sm font-semibold text-white">3</td>
+                            <td class="text-sm text-slate-400">$22.00</td>
+                            <td class="text-sm font-bold text-white">$66.00</td>
+                            <td><span class="badge badge-approved">Onaylandı</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-slate-700"></div>
+                                    <span class="text-sm">Ali K.</span>
+                                </div>
+                            </td>
+                            <td class="text-sm text-slate-400 text-right">30 Ocak</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Purchase History -->
+            <div class="bg-card-dark border border-slate-800 rounded-xl overflow-hidden">
+                <div class="p-5 border-b border-slate-800 flex justify-between items-center">
+                    <h3 class="text-white font-bold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-slate-400">history</span>
+                        Geçmiş Satın Almalar
+                    </h3>
+                    <button class="text-xs text-primary font-bold hover:underline">Tümünü Gör</button>
+                </div>
+                <div class="p-6 space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-slate-800/30 rounded-lg">
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-white">Spark MAX Motor Controller (x6)</p>
+                            <p class="text-xs text-slate-500 mt-1">REV Robotics • Teslim edildi</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-bold text-white">$840.00</p>
+                            <p class="text-xs text-slate-500 mt-1">15 Ocak</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-slate-800/30 rounded-lg">
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-white">VersaPlanetary Gearbox Kits (x8)</p>
+                            <p class="text-xs text-slate-500 mt-1">VEX • Teslim edildi</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-bold text-white">$640.00</p>
+                            <p class="text-xs text-slate-500 mt-1">12 Ocak</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-slate-800/30 rounded-lg">
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-white">Pneumatic Solenoid Valves (x4)</p>
+                            <p class="text-xs text-slate-500 mt-1">Festo • Teslim edildi</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-bold text-white">$320.00</p>
+                            <p class="text-xs text-slate-500 mt-1">8 Ocak</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- New Purchase Request Modal -->
+    <div id="newPurchaseModal" class="modal-backdrop">
+        <div class="modal-content p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-white">Yeni Satın Alma Talebi</h3>
+                <button onclick="closeModal('newPurchaseModal')" class="p-2 hover:bg-slate-800 rounded-lg">
+                    <span class="material-symbols-outlined text-slate-400">close</span>
+                </button>
+            </div>
+            <form class="space-y-4">
+                <div class="form-group">
+                    <label class="form-label">Parça Adı</label>
+                    <input class="form-input" placeholder="Örn: NEO Brushless Motor" type="text" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Açıklama / Model No</label>
+                    <textarea class="form-textarea" placeholder="Ürün detayları ve model numarası" rows="2"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Tedarikçi</label>
+                        <input class="form-input" placeholder="REV Robotics, AndyMark, vb." type="text" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Adet</label>
+                        <input class="form-input" min="1" placeholder="1" type="number" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Birim Fiyat ($)</label>
+                        <input class="form-input" placeholder="0.00" step="0.01" type="number" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Toplam Fiyat ($)</label>
+                        <input class="form-input bg-slate-900" disabled placeholder="0.00" type="text" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Gerekçe </label>
+                    <textarea class="form-textarea" placeholder="Neden bu parça gerekli?" rows="2"></textarea>
+                </div>
+                <div class="flex gap-3 justify-end pt-4">
+                    <button type="button" onclick="closeModal('newPurchaseModal')"
+                        class="btn btn-secondary">İptal</button>
+                    <button type="submit" class="btn btn-primary">Talep Oluştur</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/navigation.js"></script>
+</body>
+
+</html>

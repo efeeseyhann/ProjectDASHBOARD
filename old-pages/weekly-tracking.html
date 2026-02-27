@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Haftalık Takip - FRC Paneli</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols_Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="assets/css/shared.css" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3abff8",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#020617",
+                        "card-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-active { border-left: 3px solid #3abff8; background-color: rgba(58, 191, 248, 0.1); }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex">
+    <aside class="w-64 fixed inset-y-0 left-0 bg-[#020617] border-r border-slate-800 flex flex-col z-50">
+        <div class="p-6 flex items-center gap-3">
+            <div class="size-8 bg-primary rounded-lg flex items-center justify-center">
+                <span class="material-symbols-outlined text-background-dark font-bold">precision_manufacturing</span>
+            </div>
+            <div>
+                <h1 class="text-white text-sm font-bold leading-none">FRC Paneli</h1>
+                <p class="text-slate-400 text-[10px] mt-1 uppercase tracking-wider font-semibold">Takım 1234 • Phoenix
+                </p>
+            </div>
+        </div>
+        <nav class="flex-1 px-3 space-y-1 mt-4">
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="index.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-medium">Genel Görünüm</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="tasks.html">
+                <span class="material-symbols-outlined">assignment</span>
+                <span class="text-sm font-medium">Görevler</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="attendance.html">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-medium">Katılım</span>
+            </a>
+            <a class="sidebar-active flex items-center gap-3 px-3 py-3 rounded-r-lg text-primary"
+                href="weekly-tracking.html">
+                <span class="material-symbols-outlined">timeline</span>
+                <span class="text-sm font-medium">Haftalık Takip</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="team-management.html">
+                <span class="material-symbols-outlined">settings_accessibility</span>
+                <span class="text-sm font-medium">Takım Yönetimi</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="purchasing.html">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="text-sm font-medium">Satın Alma</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-800">
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="#">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="text-sm font-medium">Ayarlar</span>
+            </a>
+        </div>
+    </aside>
+    <main class="ml-64 flex-1 flex flex-col min-h-screen">
+        <header
+            class="h-16 border-b border-slate-800 bg-[#0F172A]/80 backdrop-blur-md sticky top-0 z-40 px-8 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <h2 class="text-lg font-bold text-white">Haftalık Takip</h2>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-primary transition-colors relative">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span
+                        class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-slate-900"></span>
+                </button>
+                <div class="h-8 w-[1px] bg-slate-800 mx-2"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <p class="text-xs font-bold text-white">Metehan S.</p>
+                        <p class="text-[10px] text-slate-400">Baş Mühendis</p>
+                    </div>
+                    <div class="size-9 rounded-full bg-slate-700 border border-slate-600 bg-cover bg-center"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBenPorFO_nrDIuX37L768Yol8MuhY0A5MiyLeHdGUxSbYQB7tGr7ZtR-wQiiqTQHRlzDkc58yaZeKaYQqu7LQUAydBJeWNHeiCTnQjCgxX7lBS99-R5tRZTAR56m_0D8aWPv6PNkkxfPfhq3AY3XEcOqRuNAmiEZsxmzvuxN5OLtOCPEaxghqZuExxQbZu85TITFNA3JMLGNPuDakBMotw2ryfIvHYQrGWDOvSh2jdj0gNUUAHMCJxL9Gkya1WRfzVLxLe6RMlPHfI');">
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="p-8 space-y-6 max-w-[1400px] mx-auto w-full">
+            <!-- Week Selector -->
+            <div class="bg-card-dark border border-slate-800 rounded-xl p-5 flex justify-between items-center">
+                <select
+                    class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-200 focus:border-primary focus:outline-none">
+                    <option>Hafta 5 - 27 Ocak - 2 Şubat 2026</option>
+                    <option>Hafta 4 - 20-26 Ocak 2026</option>
+                    <option>Hafta 3 - 13-19 Ocak 2026</option>
+                    <option>Hafta 2 - 6-12 Ocak 2026</option>
+                    <option>Hafta 1 - 30 Aralık - 5 Ocak 2026</option>
+                </select>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-slate-500 uppercase font-semibold">Genel İlerleme:</span>
+                    <div class="progress-bar w-32">
+                        <div class="progress-bar-fill bg-emerald-500" style="width: 78%"></div>
+                    </div>
+                    <span class="text-sm font-bold text-emerald-400">78%</span>
+                </div>
+            </div>
+
+            <!-- Current Week Card -->
+            <div class="bg-card-dark border border-primary/30 rounded-xl overflow-hidden">
+                <div class="p-5 bg-primary/10 border-b border-primary/30 flex justify-between items-center">
+                    <div>
+                        <h3 class="text-white font-bold text-lg">Hafta 5 - Aktif Sprint</h3>
+                        <p class="text-slate-400 text-sm mt-1">27 Ocak - 2 Şubat 2026</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-right">
+                            <p class="text-xs text-slate-500 uppercase font-semibold">İlerleme</p>
+                            <p class="text-2xl font-black text-primary">78%</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 space-y-6">
+                    <!-- Goals Section -->
+                    <div>
+                        <h4 class="text-white font-bold mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">flag</span>
+                            Hedefler
+                        </h4>
+                        <div class="space-y-2">
+                            <label
+                                class="flex items-start gap-3 p-3 bg-slate-800/30 rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer">
+                                <input checked
+                                    class="size-5 rounded border-slate-700 bg-transparent text-primary focus:ring-primary mt-0.5"
+                                    type="checkbox" />
+                                <span class="flex-1 text-sm text-slate-200">Şasi son montajını tamamla ve test et</span>
+                            </label>
+                            <label
+                                class="flex items-start gap-3 p-3 bg-slate-800/30 rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer">
+                                <input checked
+                                    class="size-5 rounded border-slate-700 bg-transparent text-primary focus:ring-primary mt-0.5"
+                                    type="checkbox" />
+                                <span class="flex-1 text-sm text-slate-200">Otonom rutinlerini LimeLight ile entegre
+                                    et</span>
+                            </label>
+                            <label
+                                class="flex items-start gap-3 p-3 bg-slate-800/30 rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer">
+                                <input
+                                    class="size-5 rounded border-slate-700 bg-transparent text-primary focus:ring-primary mt-0.5"
+                                    type="checkbox" />
+                                <span class="flex-1 text-sm text-slate-200">Elektrik güvenlik testlerini geç</span>
+                            </label>
+                            <label
+                                class="flex items-start gap-3 p-3 bg-slate-800/30 rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer">
+                                <input
+                                    class="size-5 rounded border-slate-700 bg-transparent text-primary focus:ring-primary mt-0.5"
+                                    type="checkbox" />
+                                <span class="flex-1 text-sm text-slate-200">Scouting uygulamasının beta sürümünü
+                                    yayınla</span>
+                            </label>
+                            <label
+                                class="flex items-start gap-3 p-3 bg-slate-800/30 rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer">
+                                <input
+                                    class="size-5 rounded border-slate-700 bg-transparent text-primary focus:ring-primary mt-0.5"
+                                    type="checkbox" />
+                                <span class="flex-1 text-sm text-slate-200">Sponsor sunumunu hazırla ve prova yap</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Subteam Progress -->
+                    <div>
+                        <h4 class="text-white font-bold mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-amber-400">groups</span>
+                            Alt Takım İlerlemesi
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-slate-800/30 p-4 rounded-lg">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-orange-400 text-lg">build</span>
+                                        <span class="font-semibold text-white">Mekanik</span>
+                                    </div>
+                                    <span class="badge badge-success">İyi</span>
+                                </div>
+                                <div class="progress-bar mb-2">
+                                    <div class="progress-bar-fill bg-emerald-500" style="width: 85%"></div>
+                                </div>
+                                <p class="text-xs text-slate-400">5/6 görev tamamlandı</p>
+                            </div>
+                            <div class="bg-slate-800/30 p-4 rounded-lg">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-blue-400 text-lg">code</span>
+                                        <span class="font-semibold text-white">Yazılım</span>
+                                    </div>
+                                    <span class="badge badge-warning">Gecikme</span>
+                                </div>
+                                <div class="progress-bar mb-2">
+                                    <div class="progress-bar-fill bg-amber-500" style="width: 65%"></div>
+                                </div>
+                                <p class="text-xs text-slate-400">3/5 görev tamamlandı</p>
+                            </div>
+                            <div class="bg-slate-800/30 p-4 rounded-lg">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center gap-2">
+                                        <span
+                                            class="material-symbols-outlined text-yellow-400 text-lg">electric_bolt</span>
+                                        <span class="font-semibold text-white">Elektrik</span>
+                                    </div>
+                                    <span class="badge badge-success">İyi</span>
+                                </div>
+                                <div class="progress-bar mb-2">
+                                    <div class="progress-bar-fill bg-emerald-500" style="width: 90%"></div>
+                                </div>
+                                <p class="text-xs text-slate-400">4/4 görev tamamlandı</p>
+                            </div>
+                            <div class="bg-slate-800/30 p-4 rounded-lg">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center gap-2">
+                                        <span
+                                            class="material-symbols-outlined text-purple-400 text-lg">description</span>
+                                        <span class="font-semibold text-white">Scouting</span>
+                                    </div>
+                                    <span class="badge badge-warning">Gecikme</span>
+                                </div>
+                                <div class="progress-bar mb-2">
+                                    <div class="progress-bar-fill bg-amber-500" style="width: 60%"></div>
+                                </div>
+                                <p class="text-xs text-slate-400">2/4 görev tamamlandı</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Previous Weeks -->
+            <div class="bg-card-dark border border-slate-800 rounded-xl overflow-hidden">
+                <div class="p-5 bg-slate-800/30 border-b border-slate-800">
+                    <h3 class="text-white font-bold">Hafta 4</h3>
+                    <p class="text-slate-400 text-sm mt-1">20-26 Ocak 2026</p>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-400 font-semibold">Hafta İlerlemesi</span>
+                        <div class="flex items-center gap-3">
+                            <div class="progress-bar w-32">
+                                <div class="progress-bar-fill bg-emerald-500" style="width: 95%"></div>
+                            </div>
+                            <span class="text-sm font-bold text-emerald-400">95%</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="bg-slate-800/30 p-3 rounded-lg">
+                            <p class="text-xs text-slate-500 uppercase font-semibold mb-1">Tamamlanan</p>
+                            <p class="text-2xl font-black text-emerald-400">19</p>
+                        </div>
+                        <div class="bg-slate-800/30 p-3 rounded-lg">
+                            <p class="text-xs text-slate-500 uppercase font-semibold mb-1">Bekleyen</p>
+                            <p class="text-2xl font-black text-amber-400">1</p>
+                        </div>
+                        <div class="bg-slate-800/30 p-3 rounded-lg">
+                            <p class="text-xs text-slate-500 uppercase font-semibold mb-1">Toplam</p>
+                            <p class="text-2xl font-black text-white">20</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-card-dark border border-slate-800 rounded-xl overflow-hidden">
+                <div class="p-5 bg-slate-800/30 border-b border-slate-800">
+                    <h3 class="text-white font-bold">Hafta 3</h3>
+                    <p class="text-slate-400 text-sm mt-1">13-19 Ocak 2026</p>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-400 font-semibold">Hafta İlerlemesi</span>
+                        <div class="flex items-center gap-3">
+                            <div class="progress-bar w-32">
+                                <div class="progress-bar-fill bg-emerald-500" style="width: 100%"></div>
+                            </div>
+                            <span class="text-sm font-bold text-emerald-400">100%</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="bg-slate-800/30 p-3 rounded-lg">
+                            <p class="text-xs text-slate-500 uppercase font-semibold mb-1">Tamamlanan</p>
+                            <p class="text-2xl font-black text-emerald-400">15</p>
+                        </div>
+                        <div class="bg-slate-800/30 p-3 rounded-lg">
+                            <p class="text-xs text-slate-500 uppercase font-semibold mb-1">Bekleyen</p>
+                            <p class="text-2xl font-black text-slate-600">0</p>
+                        </div>
+                        <div class="bg-slate-800/30 p-3 rounded-lg">
+                            <p class="text-xs text-slate-500 uppercase font-semibold mb-1">Toplam</p>
+                            <p class="text-2xl font-black text-white">15</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/navigation.js"></script>
+</body>
+
+</html>

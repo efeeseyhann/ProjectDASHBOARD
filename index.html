@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>FRC Paneli</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+        rel="stylesheet" />
+    <link href="assets/css/shared.css" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3abff8",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#020617",
+                        "card-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-active { border-left: 3px solid #3abff8; background-color: rgba(58, 191, 248, 0.1); }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex">
+    <aside class="w-64 fixed inset-y-0 left-0 bg-[#020617] border-r border-slate-800 flex flex-col z-50">
+        <div class="p-6 flex items-center gap-3">
+            <div class="size-8 bg-primary rounded-lg flex items-center justify-center">
+                <span class="material-symbols-outlined text-background-dark font-bold">precision_manufacturing</span>
+            </div>
+            <div>
+                <h1 class="text-white text-sm font-bold leading-none">FRC Paneli</h1>
+                <p class="text-slate-400 text-[10px] mt-1 uppercase tracking-wider font-semibold">Takım 1234 • Phoenix
+                </p>
+            </div>
+        </div>
+        <nav class="flex-1 px-3 space-y-1 mt-4">
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                data-view="dashboard" href="#">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-medium">Genel Görünüm</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                data-view="tasks" href="#">
+                <span class="material-symbols-outlined">assignment</span>
+                <span class="text-sm font-medium">Görevler</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                data-view="attendance" href="#">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-medium">Katılım</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                data-view="weekly-tracking" href="#">
+                <span class="material-symbols-outlined">timeline</span>
+                <span class="text-sm font-medium">Haftalık Takip</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                data-view="team-management" href="#">
+                <span class="material-symbols-outlined">settings_accessibility</span>
+                <span class="text-sm font-medium">Takım Yönetimi</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                data-view="purchasing" href="#">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="text-sm font-medium">Satın Alma</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-800">
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="#">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="text-sm font-medium">Ayarlar</span>
+            </a>
+        </div>
+    </aside>
+    <main class="ml-64 flex-1 flex flex-col min-h-screen">
+        <header
+            class="h-16 border-b border-slate-800 bg-[#020617]/95 backdrop-blur-md sticky top-0 z-40 px-8 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <h2 class="text-lg font-bold text-white">FR C Genel Görünüm Paneli</h2>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-primary transition-colors relative">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span
+                        class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-slate-900"></span>
+                </button>
+                <div class="h-8 w-[1px] bg-slate-800 mx-2"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <p class="text-xs font-bold text-white">Metehan S.</p>
+                        <p class="text-[10px] text-slate-400">Baş Mühendis</p>
+                    </div>
+                    <div class="size-9 rounded-full bg-slate-700 border border-slate-600 bg-cover bg-center"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBenPorFO_nrDIuX37L768Yol8MuhY0A5MiyLeHdGUxSbYQB7tGr7ZtR-wQiiqTQHRlzDkc58yaZeKaYQqu7LQUAydBJeWNHeiCTnQjCgxX7lBS99-R5tRZTAR56m_0D8aWPv6PNkkxfPfhq3AY3XEcOqRuNAmiEZsxmzvuxN5OLtOCPEaxghqZuExxQbZu85TITFNA3JMLGNPuDakBMotw2ryfIvHYQrGWDOvSh2jdj0gNUUAHMCJxL9Gkya1WRfzVLxLe6RMlPHfI');">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD VIEW -->
+        <div id="dashboard-view" class="view-section">
+            <div class="p-8 space-y-8 max-w-[1400px] mx-auto w-full">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-card-dark border border-slate-800 p-6 rounded-xl flex flex-col justify-between">
+                        <p class="text-slate-400 text-xs font-semibold uppercase tracking-widest">Yarışmaya Kalan Gün
+                        </p>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <span class="text-4xl font-black text-primary">45</span>
+                            <span class="text-slate-500 text-sm font-medium">gün kaldı</span>
+                        </div>
+                    </div>
+                    <div class="bg-card-dark border border-slate-800 p-6 rounded-xl flex flex-col justify-between">
+                        <p class="text-slate-400 text-xs font-semibold uppercase tracking-widest">Aktif Görevler</p>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <span class="text-4xl font-black text-white">12</span>
+                            <span class="text-slate-500 text-sm font-medium">devam ediyor</span>
+                        </div>
+                    </div>
+                    <div class="bg-card-dark border border-slate-800 p-6 rounded-xl flex flex-col justify-between">
+                        <p class="text-slate-400 text-xs font-semibold uppercase tracking-widest">Takım Bütçesi</p>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <span class="text-4xl font-black text-white">$1,200</span>
+                            <span class="text-emerald-500 text-sm font-medium">Sağlıklı</span>
+                        </div>
+                    </div>
+                    <div class="bg-card-dark border border-slate-800 p-6 rounded-xl flex flex-col justify-between">
+                        <p class="text-slate-400 text-xs font-semibold uppercase tracking-widest">Bugünkü Katılım</p>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <span class="text-4xl font-black text-white">94%</span>
+                            <span class="text-slate-500 text-sm font-medium">Ort. Hafta</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 space-y-8">
+                        <section class="bg-card-dark border border-slate-800 rounded-xl overflow-hidden">
+                            <div class="p-5 border-b border-slate-800 flex justify-between items-center">
+                                <div class="flex items-center gap-4">
+                                    <h3 class="text-white font-bold flex items-center gap-2">
+                                        <span
+                                            class="material-symbols-outlined text-primary text-xl">priority_high</span>
+                                        Öncelikli Görevler
+                                    </h3>
+                                    <div class="flex gap-2 ml-4">
+                                        <span
+                                            class="text-[10px] px-2 py-0.5 rounded bg-primary/20 text-primary font-bold cursor-pointer">Tümü</span>
+                                        <span
+                                            class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-bold hover:text-slate-200 cursor-pointer">Benimkiler</span>
+                                        <span
+                                            class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-bold hover:text-slate-200 cursor-pointer">Alt
+                                            Takımlar</span>
+                                    </div>
+                                </div>
+                                <button class="text-xs text-primary font-bold hover:underline">Tümünü Gör</button>
+                            </div>
+                            <div class="p-2">
+                                <label
+                                    class="flex items-center gap-4 p-4 hover:bg-slate-800/30 rounded-lg group transition-colors cursor-pointer">
+                                    <input
+                                        class="size-5 rounded border-slate-700 bg-transparent text-primary focus:ring-primary focus:ring-offset-slate-900"
+                                        type="checkbox" />
+                                    <span class="flex-1 text-slate-200 text-sm">Aktarma organı dişli oranını sabitle -
+                                        antrenman öncesi acil kalibrasyon gerekli</span>
+                                    <div class="flex gap-2 items-center">
+                                        <span
+                                            class="px-2 py-1 rounded text-[10px] font-bold uppercase bg-red-500/10 text-red-500 border border-red-500/20">Acil</span>
+                                        <span class="text-[10px] text-slate-500">Beklemede</span>
+                                    </div>
+                                </label>
+                                <label
+                                    class="flex items-center gap-4 p-4 hover:bg-slate-800/30 rounded-lg group transition-colors cursor-pointer border-t border-slate-800/50">
+                                    <input
+                                        class="size-5 rounded border-slate-700 bg-transparent text-primary focus:ring-primary focus:ring-offset-slate-900"
+                                        type="checkbox" />
+                                    <span class="flex-1 text-slate-200 text-sm">Merkez hedef için LimeLight ofsetini
+                                        kalibre
+                                        et</span>
+                                    <div class="flex gap-2 items-center">
+                                        <span
+                                            class="px-2 py-1 rounded text-[10px] font-bold uppercase bg-red-500/10 text-red-500 border border-red-500/20">Acil</span>
+                                        <span class="text-[10px] text-emerald-500">Onaylandı</span>
+                                    </div>
+                                </label>
+                                <label
+                                    class="flex items-center gap-4 p-4 hover:bg-slate-800/30 rounded-lg group transition-colors cursor-pointer border-t border-slate-800/50">
+                                    <input
+                                        class="size-5 rounded border-slate-700 bg-transparent text-primary focus:ring-primary focus:ring-offset-slate-900"
+                                        type="checkbox" />
+                                    <span class="flex-1 text-slate-200 text-sm">Denetim dosyası için elektronik
+                                        yerleşimini
+                                        belgele</span>
+                                    <div class="flex gap-2 items-center">
+                                        <span
+                                            class="px-2 py-1 rounded text-[10px] font-bold uppercase bg-amber-500/10 text-amber-500 border border-amber-500/20">Orta</span>
+                                        <span class="text-[10px] text-slate-500">Beklemede</span>
+                                    </div>
+                                </label>
+                                <label
+                                    class="flex items-center gap-4 p-4 hover:bg-slate-800/30 rounded-lg group transition-colors cursor-pointer border-t border-slate-800/50">
+                                    <input
+                                        class="size-5 rounded border-slate-700 bg-transparent text-primary focus:ring-primary focus:ring-offset-slate-900"
+                                        type="checkbox" />
+                                    <span class="flex-1 text-slate-200 text-sm">Yedek parça kutusunu düzenle
+                                        (Tekerlekler ve
+                                        Kayışlar)</span>
+                                    <div class="flex gap-2 items-center">
+                                        <span
+                                            class="px-2 py-1 rounded text-[10px] font-bold uppercase bg-amber-500/10 text-amber-500 border border-amber-500/20">Orta</span>
+                                        <span class="text-[10px] text-red-500">Reddedildi</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </section>
+                        <section class="space-y-4">
+                            <div class="flex items-center justify-between px-1">
+                                <h3 class="text-white font-bold flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-amber-400 text-xl">campaign</span>
+                                    Duyurular
+                                </h3>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div
+                                    class="bg-card-dark border border-slate-800 p-5 rounded-xl hover:border-slate-700 transition-colors">
+                                    <div class="flex items-start justify-between">
+                                        <span class="text-[10px] font-bold text-slate-500 uppercase">Bugün, 17:00</span>
+                                        <span class="material-symbols-outlined text-slate-500 text-sm">more_horiz</span>
+                                    </div>
+                                    <h4 class="text-white font-bold mt-2">Pit Stratejisi Toplantısı</h4>
+                                    <p class="text-slate-400 text-sm mt-1 leading-relaxed">Tüm mekanik ve scouting
+                                        liderleri
+                                        için zorunludur. Oda 302.</p>
+                                </div>
+                                <div
+                                    class="bg-card-dark border border-slate-800 p-5 rounded-xl hover:border-slate-700 transition-colors">
+                                    <div class="flex items-start justify-between">
+                                        <span class="text-[10px] font-bold text-slate-500 uppercase">Dün</span>
+                                        <span class="material-symbols-outlined text-slate-500 text-sm">more_horiz</span>
+                                    </div>
+                                    <h4 class="text-white font-bold mt-2">Sponsor Logoları Güncellemesi</h4>
+                                    <p class="text-slate-400 text-sm mt-1 leading-relaxed">Şasi etiketleri için final
+                                        tasarımlar Drive üzerinde incelemeye hazır.</p>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="space-y-8">
+                        <section class="bg-card-dark border border-slate-800 rounded-xl flex flex-col h-full">
+                            <div class="p-5 border-b border-slate-800">
+                                <h3 class="text-white font-bold flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-slate-400 text-xl">history</span>
+                                    Aktivite Geçmişi
+                                </h3>
+                            </div>
+                            <div class="p-6 relative space-y-8 flex-1 custom-scrollbar overflow-y-auto max-h-[600px]">
+                                <div class="absolute left-[35px] top-10 bottom-10 w-[2px] bg-slate-800"></div>
+                                <div class="relative flex items-start gap-4 z-10">
+                                    <div
+                                        class="size-8 rounded-full bg-slate-900 border border-primary flex items-center justify-center shrink-0">
+                                        <span class="material-symbols-outlined text-primary text-sm">settings</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm text-slate-200"><span class="font-bold text-white">CAD:</span>
+                                            Şasi tasarımı v4.2 sürümüne güncellendi</p>
+                                        <p class="text-[10px] text-slate-500 mt-1 uppercase">12 dakika önce</p>
+                                    </div>
+                                </div>
+                                <div class="relative flex items-start gap-4 z-10">
+                                    <div
+                                        class="size-8 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center shrink-0">
+                                        <span
+                                            class="material-symbols-outlined text-slate-400 text-sm">shopping_cart</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm text-slate-200"><span class="font-bold text-white">Satın
+                                                Alma:</span> 4 adet NEO Motor sipariş edildi</p>
+                                        <p class="text-[10px] text-slate-500 mt-1 uppercase">2 saat önce</p>
+                                    </div>
+                                </div>
+                                <div class="relative flex items-start gap-4 z-10">
+                                    <div
+                                        class="size-8 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center shrink-0">
+                                        <span class="material-symbols-outlined text-slate-400 text-sm">code</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm text-slate-200"><span
+                                                class="font-bold text-white">Yazılım:</span>
+                                            Otomatik nişan PID ayarı yapıldı</p>
+                                        <p class="text-[10px] text-slate-500 mt-1 uppercase">5 saat önce</p>
+                                    </div>
+                                </div>
+                                <div class="relative flex items-start gap-4 z-10">
+                                    <div
+                                        class="size-8 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center shrink-0">
+                                        <span
+                                            class="material-symbols-outlined text-slate-400 text-sm">inventory_2</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm text-slate-200"><span
+                                                class="font-bold text-white">Yönetim:</span>
+                                            Katılım çizelgeleri yüklendi</p>
+                                        <p class="text-[10px] text-slate-500 mt-1 uppercase">Dün</p>
+                                    </div>
+                                </div>
+                                <div class="relative flex items-start gap-4 z-10">
+                                    <div
+                                        class="size-8 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center shrink-0">
+                                        <span class="material-symbols-outlined text-slate-400 text-sm">verified</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm text-slate-200"><span
+                                                class="font-bold text-white">Tasarım:</span>
+                                            Intake prototipi onaylandı</p>
+                                        <p class="text-[10px] text-slate-500 mt-1 uppercase">12 Şub 2024</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TASKS VIEW -->
+        <div id="tasks-view" class="view-section hidden h-[calc(100vh-4rem)] overflow-hidden">
+            <div class="p-8 space-y-8 max-w-[1400px] mx-auto w-full h-full flex flex-col">
+
+                <!-- 1. Status Cards Row -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1: Devam Eden -->
+                    <div class="status-card active group cursor-pointer relative overflow-hidden bg-card-dark border border-blue-500/30 hover:border-blue-400 p-6 rounded-2xl transition-all duration-300 hover:shadow-[0_0_30px_-5px_rgba(59,130,246,0.3)] hover:-translate-y-1"
+                        data-status-filter="ongoing">
+                        <div
+                            class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity duration-300">
+                            <span class="material-symbols-outlined text-8xl text-blue-500">autorenew</span>
+                        </div>
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="p-3 bg-blue-500/10 rounded-xl border border-blue-500/20">
+                                    <span class="material-symbols-outlined text-blue-400 text-2xl">timelapse</span>
+                                </div>
+                                <span id="count-ongoing"
+                                    class="text-2xl font-black text-white bg-card-dark/50 backdrop-blur-sm px-3 py-1 rounded-lg border border-white/5">0</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1 group-hover:text-blue-400 transition-colors">
+                                Devam Eden</h3>
+                            <p class="text-slate-400 text-sm font-medium">Aktif olarak çalışılan görevler</p>
+                        </div>
+                        <div
+                            class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 to-cyan-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left">
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Yaklaşan -->
+                    <div class="status-card group cursor-pointer relative overflow-hidden bg-card-dark border border-orange-500/30 hover:border-orange-400 p-6 rounded-2xl transition-all duration-300 hover:shadow-[0_0_30px_-5px_rgba(249,115,22,0.3)] hover:-translate-y-1"
+                        data-status-filter="upcoming">
+                        <div
+                            class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity duration-300">
+                            <span class="material-symbols-outlined text-8xl text-orange-500">upcoming</span>
+                        </div>
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="p-3 bg-orange-500/10 rounded-xl border border-orange-500/20">
+                                    <span
+                                        class="material-symbols-outlined text-orange-400 text-2xl">event_upcoming</span>
+                                </div>
+                                <span id="count-upcoming"
+                                    class="text-2xl font-black text-white bg-card-dark/50 backdrop-blur-sm px-3 py-1 rounded-lg border border-white/5">0</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1 group-hover:text-orange-400 transition-colors">
+                                Yaklaşan</h3>
+                            <p class="text-slate-400 text-sm font-medium">Teslim tarihine 7 günden az kalanlar</p>
+                        </div>
+                        <div
+                            class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-orange-600 to-amber-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left">
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Geciken -->
+                    <div class="status-card group cursor-pointer relative overflow-hidden bg-card-dark border border-red-500/30 hover:border-red-400 p-6 rounded-2xl transition-all duration-300 hover:shadow-[0_0_30px_-5px_rgba(239,68,68,0.3)] hover:-translate-y-1"
+                        data-status-filter="overdue">
+                        <div
+                            class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity duration-300">
+                            <span class="material-symbols-outlined text-8xl text-red-500">warning</span>
+                        </div>
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="p-3 bg-red-500/10 rounded-xl border border-red-500/20">
+                                    <span class="material-symbols-outlined text-red-400 text-2xl">priority_high</span>
+                                </div>
+                                <span id="count-overdue"
+                                    class="text-2xl font-black text-white bg-card-dark/50 backdrop-blur-sm px-3 py-1 rounded-lg border border-white/5">0</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1 group-hover:text-red-400 transition-colors">
+                                Geciken</h3>
+                            <p class="text-slate-400 text-sm font-medium">Teslim tarihi geçmiş görevler</p>
+                        </div>
+                        <div
+                            class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-red-600 to-pink-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Toolbar (Filters & Actions) -->
+                <div class="flex flex-col md:flex-row gap-6 items-center justify-between">
+                    <!-- Department Filters -->
+                    <div
+                        class="flex p-1.5 bg-card-dark border border-slate-800 rounded-xl overflow-hidden shadow-lg w-full md:w-auto">
+                        <button
+                            class="department-filter active px-4 py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition-all w-full md:w-auto"
+                            data-department="Tümü">Tümü</button>
+                        <button
+                            class="department-filter px-4 py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition-all w-full md:w-auto"
+                            data-department="Mekanik">Mekanik</button>
+                        <button
+                            class="department-filter px-4 py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition-all w-full md:w-auto"
+                            data-department="Yazılım">Yazılım</button>
+                        <button
+                            class="department-filter px-4 py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition-all w-full md:w-auto"
+                            data-department="Elektrik">Elektrik</button>
+                        <button
+                            class="department-filter px-4 py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition-all w-full md:w-auto"
+                            data-department="PR">PR</button>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex gap-4 w-full md:w-auto">
+                        <div class="relative flex-1 md:flex-initial">
+                            <span
+                                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500">search</span>
+                            <input type="text" id="taskSearchInput" placeholder="Görev ara..."
+                                class="bg-card-dark border border-slate-800 text-slate-200 text-sm rounded-xl pl-10 pr-4 py-2.5 focus:outline-none focus:border-primary w-full md:w-64 placeholder:text-slate-600">
+                        </div>
+                        <button id="addTaskBtn"
+                            class="bg-primary hover:bg-cyan-400 text-background-dark font-bold py-2.5 px-6 rounded-xl shadow-lg shadow-primary/20 transition-all hover:scale-105 active:scale-95 flex items-center gap-2 whitespace-nowrap">
+                            <span class="material-symbols-outlined">add</span>
+                            <span>Görev Ekle</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Task List Container -->
+                <div
+                    class="bg-card-dark border border-slate-800 rounded-xl flex flex-col flex-1 overflow-hidden shadow-2xl relative">
+                    <!-- Title inside container -->
+                    <div
+                        class="px-6 py-4 border-b border-slate-800 bg-slate-900/50 backdrop-blur-md flex justify-between items-center sticky top-0 z-20">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <span class="material-symbols-outlined text-slate-400">list_alt</span>
+                            Görev Listesi
+                        </h2>
+                        <span id="taskCount" class="text-xs font-bold text-slate-500 bg-slate-800 px-2 py-1 rounded">0
+                            Görev</span>
+                    </div>
+
+                    <!-- Task List -->
+                    <div id="taskListContainer" class="overflow-y-auto flex-1 p-2 custom-scrollbar space-y-2">
+                        <!-- Tasks will be rendered here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task Detail Modal (Read-Only) -->
+        <div id="taskDetailModal"
+            class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/90 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+            <div
+                class="modal-content bg-[#0f172a] w-full max-w-2xl text-white rounded-2xl shadow-2xl border border-slate-700/50 transform scale-95 transition-all duration-300 flex flex-col max-h-[90vh]">
+
+                <!-- Header -->
+                <div class="p-6 border-b border-white/10 flex justify-between items-start shrink-0">
+                    <div class="flex-1 pr-8">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span id="detailDepartment" class="badge"></span>
+                            <span id="detailStatus" class="badge"></span>
+                        </div>
+                        <h2 id="detailTitle" class="text-2xl font-bold text-white leading-tight"></h2>
+                    </div>
+                    <button onclick="closeTaskDetail()"
+                        class="text-slate-400 hover:text-white transition-colors p-2 rounded-full hover:bg-white/10">
+                        <span class="material-symbols-outlined text-2xl">close</span>
+                    </button>
+                </div>
+
+                <!-- Body (Scrollable) -->
+                <div class="p-6 overflow-y-auto custom-scrollbar space-y-8 flex-1">
+
+                    <!-- Description -->
+                    <div>
+                        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Açıklama</h3>
+                        <p id="detailDescription"
+                            class="text-slate-300 text-base leading-relaxed whitespace-pre-wrap break-words">
+                        </p>
+                    </div>
+
+                    <!-- Meta Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Assigned To -->
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Atanan Kişiler
+                            </h3>
+                            <div id="detailAssigned" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <!-- Dates -->
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tarih Aralığı
+                            </h3>
+                            <div
+                                class="flex items-center gap-2 text-slate-300 bg-slate-800/50 p-3 rounded-lg border border-white/5">
+                                <span class="material-symbols-outlined text-cyan-400">calendar_month</span>
+                                <span id="detailDates" class="font-medium"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div
+                    class="p-6 border-t border-white/10 flex items-center justify-between shrink-0 bg-slate-900/50 rounded-b-2xl">
+                    <div class="flex gap-3">
+                        <button id="detailEditBtn" class="btn btn-secondary flex items-center gap-2">
+                            <span class="material-symbols-outlined text-lg">edit</span>
+                            <span class="font-bold">Düzenle</span>
+                        </button>
+                        <button id="detailDeleteBtn" class="btn btn-danger flex items-center gap-2">
+                            <span class="material-symbols-outlined text-lg">delete</span>
+                            <span class="font-bold">Sil</span>
+                        </button>
+                    </div>
+                    <button onclick="closeTaskDetail()"
+                        class="px-6 py-2.5 rounded-xl border border-white/10 text-slate-300 font-bold hover:bg-white/5 hover:text-white transition-colors">
+                        Kapat
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Select Modal (Quick Change) -->
+        <div id="statusSelectModal"
+            class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/80 backdrop-blur-[2px] opacity-0 transition-opacity duration-200">
+            <div
+                class="modal-content bg-[#0f172a] w-full max-w-sm text-white rounded-xl shadow-2xl border border-slate-700/50 transform scale-95 transition-all duration-200 p-6">
+                <h3 class="text-lg font-bold text-white mb-4 text-center">Durumu Güncelle</h3>
+
+                <div class="grid gap-3">
+                    <button onclick="updateTaskStatus('Beklemede')"
+                        class="w-full p-4 rounded-xl border border-amber-500/20 bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 font-bold transition-all flex items-center justify-center gap-2 group">
+                        <span
+                            class="material-symbols-outlined group-hover:scale-110 transition-transform">hourglass_empty</span>
+                        Beklemede
+                    </button>
+
+                    <button onclick="updateTaskStatus('Devam Ediyor')"
+                        class="w-full p-4 rounded-xl border border-blue-500/20 bg-blue-500/10 hover:bg-blue-500/20 text-blue-500 font-bold transition-all flex items-center justify-center gap-2 group">
+                        <span
+                            class="material-symbols-outlined group-hover:scale-110 transition-transform">autorenew</span>
+                        Devam Ediyor
+                    </button>
+
+                    <button onclick="updateTaskStatus('Onaylandı')"
+                        class="w-full p-4 rounded-xl border border-emerald-400/20 bg-emerald-400/10 hover:bg-emerald-400/20 text-emerald-400 font-bold transition-all flex items-center justify-center gap-2 group">
+                        <span
+                            class="material-symbols-outlined group-hover:scale-110 transition-transform">verified</span>
+                        Onaylandı
+                    </button>
+
+                    <button onclick="updateTaskStatus('Tamamlandı')"
+                        class="w-full p-4 rounded-xl border border-green-600/20 bg-green-600/10 hover:bg-green-600/20 text-green-600 font-bold transition-all flex items-center justify-center gap-2 group">
+                        <span
+                            class="material-symbols-outlined group-hover:scale-110 transition-transform">check_circle</span>
+                        Tamamlandı
+                    </button>
+                </div>
+
+                <button onclick="closeStatusSelectModal()"
+                    class="mt-6 w-full py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors text-sm font-bold">
+                    İptal
+                </button>
+            </div>
+        </div>
+
+        <!-- Task Modal (Create/Edit) -->
+        <div id="taskModal" class="modal-backdrop">
+            <div class="modal-content custom-scrollbar">
+                <div class="p-6 border-b border-cyan-500/30 bg-gradient-to-r from-slate-800 to-slate-900">
+                    <h3 id="taskModalTitle" class="text-xl font-bold text-white flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">assignment_add</span>
+                        Yeni Görev Ekle
+                    </h3>
+                </div>
+                <form id="taskForm" class="p-6 space-y-4">
+                    <div class="form-group">
+                        <label class="form-label">Görev Başlığı</label>
+                        <input type="text" id="taskTitle" class="form-input" placeholder="Görev başlığını girin"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Açıklama</label>
+                        <textarea id="taskDescription" class="form-textarea" rows="4"
+                            placeholder="Görev açıklamasını girin" required></textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="form-group">
+                            <label class="form-label">Atanan Kişi(ler)</label>
+                            <select id="taskAssignedTo" class="form-select custom-scrollbar" multiple size="5" required>
+                                <option value="Efe Seyhan">Efe Seyhan</option>
+                                <option value="Baran">Baran</option>
+                                <option value="Mert">Mert</option>
+                                <option value="Nur">Nur</option>
+                                <option value="Utku">Utku</option>
+                            </select>
+                            <p class="text-xs mt-1" style="color: rgba(148, 163, 184, 0.9);">Ctrl/Cmd tuşuyla çoklu
+                                seçim yapabilirsiniz</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="form-group">
+                                <label class="form-label">Departman</label>
+                                <select id="taskDepartment" class="form-select" required>
+                                    <option value="">Seçiniz</option>
+                                    <option value="PR">PR</option>
+                                    <option value="Yazılım">Yazılım</option>
+                                    <option value="Mekanik">Mekanik</option>
+                                    <option value="Elektrik">Elektrik</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Durum</label>
+                                <select id="taskStatus" class="form-select" required>
+                                    <option value="Beklemede">Beklemede</option>
+                                    <option value="Onaylandı">Onaylandı</option>
+                                    <option value="Devam Ediyor">Devam Ediyor</option>
+                                    <option value="Tamamlandı">Tamamlandı</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="form-group">
+                            <label class="form-label">Başlangıç Tarihi</label>
+                            <input type="date" id="taskDeadlineStart" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Bitiş Tarihi</label>
+                            <input type="date" id="taskDeadlineEnd" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 pt-4">
+                        <button type="submit" class="btn btn-primary flex-1">Kaydet</button>
+                        <button type="button" id="cancelTaskBtn" class="btn btn-secondary flex-1">İptal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div id="deleteModal" class="modal-backdrop">
+            <div class="modal-content max-w-md">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="size-12 rounded-full bg-red-500/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-red-500 text-2xl">delete</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Görevi Sil</h3>
+                    </div>
+                    <p class="text-slate-300 mb-6 text-base leading-relaxed">Bu görevi silmek istediğinize emin misiniz?
+                        Bu işlem geri alınamaz.</p>
+                    <div class="flex gap-3">
+                        <button id="confirmDeleteBtn" class="btn btn-danger flex-1">Evet, Sil</button>
+                        <button id="cancelDeleteBtn" class="btn btn-secondary flex-1">Vazgeç</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ATTENDANCE VIEW -->
+        <div id="attendance-view" class="view-section hidden">
+            <div class="p-8 space-y-6 max-w-[1400px] mx-auto w-full">
+                <h2 class="text-2xl font-bold text-white">Katılım</h2>
+                <p class="text-slate-400">Attendance page content will be here...</p>
+            </div>
+        </div>
+
+        <!-- WEEKLY TRACKING VIEW -->
+        <div id="weekly-tracking-view" class="view-section hidden">
+            <div class="p-8 space-y-6 max-w-[1400px] mx-auto w-full">
+                <h2 class="text-2xl font-bold text-white">Haftalık Takip</h2>
+                <p class="text-slate-400">Weekly tracking page content will be here...</p>
+            </div>
+        </div>
+
+        <!-- TEAM MANAGEMENT VIEW -->
+        <div id="team-management-view" class="view-section hidden">
+            <div class="p-8 space-y-6 max-w-[1400px] mx-auto w-full">
+                <h2 class="text-2xl font-bold text-white">Takım Yönetimi</h2>
+                <p class="text-slate-400">Team management page content will be here...</p>
+            </div>
+        </div>
+
+        <!-- PURCHASING VIEW -->
+        <div id="purchasing-view" class="view-section hidden">
+            <div class="p-8 space-y-6 max-w-[1400px] mx-auto w-full">
+                <h2 class="text-2xl font-bold text-white">Satın Alma</h2>
+                <p class="text-slate-400">Purchasing page content will be here...</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="assets/js/navigation.js" charset="utf-8"></script>
+    <script src="assets/js/tasks.js" charset="utf-8"></script>
+</body>
+
+</html>

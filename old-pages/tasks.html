@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Görevler - FRC Paneli</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols_Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="assets/css/shared.css" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3abff8",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#020617",
+                        "card-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-active { border-left: 3px solid #3abff8; background-color: rgba(58, 191, 248, 0.1); }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex">
+    <aside class="w-64 fixed inset-y-0 left-0 bg-[#020617] border-r border-slate-800 flex flex-col z-50">
+        <div class="p-6 flex items-center gap-3">
+            <div class="size-8 bg-primary rounded-lg flex items-center justify-center">
+                <span class="material-symbols-outlined text-background-dark font-bold">precision_manufacturing</span>
+            </div>
+            <div>
+                <h1 class="text-white text-sm font-bold leading-none">FRC Paneli</h1>
+                <p class="text-slate-400 text-[10px] mt-1 uppercase tracking-wider font-semibold">Takım 1234 • Phoenix
+                </p>
+            </div>
+        </div>
+        <nav class="flex-1 px-3 space-y-1 mt-4">
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="index.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-medium">Genel Görünüm</span>
+            </a>
+            <a class="sidebar-active flex items-center gap-3 px-3 py-3 rounded-r-lg text-primary" href="tasks.html">
+                <span class="material-symbols-outlined">assignment</span>
+                <span class="text-sm font-medium">Görevler</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="attendance.html">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-medium">Katılım</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="weekly-tracking.html">
+                <span class="material-symbols-outlined">timeline</span>
+                <span class="text-sm font-medium">Haftalık Takip</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="team-management.html">
+                <span class="material-symbols-outlined">settings_accessibility</span>
+                <span class="text-sm font-medium">Takım Yönetimi</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="purchasing.html">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="text-sm font-medium">Satın Alma</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-800">
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-400 hover:bg-slate-800/50 hover:text-white transition-all"
+                href="#">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="text-sm font-medium">Ayarlar</span>
+            </a>
+        </div>
+    </aside>
+    <main class="ml-64 flex-1 flex flex-col min-h-screen">
+        <header
+            class="h-16 border-b border-slate-800 bg-[#0F172A]/80 backdrop-blur-md sticky top-0 z-40 px-8 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <h2 class="text-lg font-bold text-white">Görevler</h2>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-primary transition-colors relative">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span
+                        class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-slate-900"></span>
+                </button>
+                <div class="h-8 w-[1px] bg-slate-800 mx-2"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <p class="text-xs font-bold text-white">Metehan S.</p>
+                        <p class="text-[10px] text-slate-400">Baş Mühendis</p>
+                    </div>
+                    <div class="size-9 rounded-full bg-slate-700 border border-slate-600 bg-cover bg-center"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBenPorFO_nrDIuX37L768Yol8MuhY0A5MiyLeHdGUxSbYQB7tGr7ZtR-wQiiqTQHRlzDkc58yaZeKaYQqu7LQUAydBJeWNHeiCTnQjCgxX7lBS99-R5tRZTAR56m_0D8aWPv6PNkkxfPfhq3AY3XEcOqRuNAmiEZsxmzvuxN5OLtOCPEaxghqZuExxQbZu85TITFNA3JMLGNPuDakBMotw2ryfIvHYQrGWDOvSh2jdj0gNUUAHMCJxL9Gkya1WRfzVLxLe6RMlPHfI');">
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="p-8 space-y-6 max-w-[1400px] mx-auto w-full">
+            <!-- Filters & Search Bar -->
+            <div
+                class="bg-card-dark border border-slate-800 rounded-xl p-5 flex flex-wrap gap-4 items-center justify-between">
+                <div class="flex flex-wrap gap-3 items-center flex-1">
+                    <select
+                        class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-200 focus:border-primary focus:outline-none">
+                        <option>Tüm Öncelikler</option>
+                        <option>Acil</option>
+                        <option>Orta</option>
+                        <option>Düşük</option>
+                    </select>
+                    <select
+                        class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-200 focus:border-primary focus:outline-none">
+                        <option>Tüm Durumlar</option>
+                        <option>Beklemede</option>
+                        <option>Devam Ediyor</option>
+                        <option>Onaylandı</option>
+                        <option>Reddedildi</option>
+                    </select>
+                    <select
+                        class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-200 focus:border-primary focus:outline-none">
+                        <option>Tüm Takımlar</option>
+                        <option>Mekanik</option>
+                        <option>Yazılım</option>
+                        <option>Elektrik</option>
+                        <option>Scouting</option>
+                    </select>
+                    <input
+                        class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-200 placeholder-slate-500 focus:border-primary focus:outline-none flex-1 min-w-[200px]"
+                        placeholder="Görev ara..." type="text" />
+                </div>
+                <button onclick="openModal('newTaskModal')"
+                    class="px-6 py-2 bg-primary text-background-dark font-bold rounded-lg hover:bg-cyan-400 transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">add</span>
+                    Yeni Görev
+                </button>
+            </div>
+
+            <!-- Tasks Table -->
+            <div class="bg-card-dark border border-slate-800 rounded-xl overflow-hidden">
+                <table class="data-table w-full">
+                    <thead>
+                        <tr>
+                            <th class="w-12"></th>
+                            <th>Görev</th>
+                            <th>Öncelik</th>
+                            <th>Durum</th>
+                            <th>Atanan</th>
+                            <th>Bitiş Tarihi</th>
+                            <th class="text-right">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr onclick="openModal('taskDetailModal')">
+                            <td>
+                                <input
+                                    class="size-5 rounded border-slate-700 bg-transparent text-primary focus:ring-primary cursor-pointer"
+                                    type="checkbox" onclick="event.stopPropagation()" />
+                            </td>
+                            <td>
+                                <p class="text-sm font-medium text-white">Aktarma organı dişli oranını sabitle</p>
+                                <p class="text-xs text-slate-500 mt-1">Antrenman öncesi acil kalibrasyon gerekli</p>
+                            </td>
+                            <td><span class="badge badge-urgent">Acil</span></td>
+                            <td><span class="badge badge-pending">Beklemede</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-slate-700"></div>
+                                    <span class="text-sm">Ali K.</span>
+                                </div>
+                            </td>
+                            <td class="text-sm text-slate-400">3 Şubat 2026</td>
+                            <td class="text-right">
+                                <button class="p-1 hover:bg-slate-700 rounded">
+                                    <span class="material-symbols-outlined text-sm text-slate-400">more_vert</span>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr onclick="openModal('taskDetailModal')">
+                            <td>
+                                <input
+                                    class="size-5 rounded border-slate-700 bg-transparent text-primary focus:ring-primary cursor-pointer"
+                                    type="checkbox" onclick="event.stopPropagation()" />
+                            </td>
+                            <td>
+                                <p class="text-sm font-medium text-white">Merkez hedef için LimeLight ofsetini kalibre
+                                    et</p>
+                                <p class="text-xs text-slate-500 mt-1">Otonom için kritik</p>
+                            </td>
+                            <td><span class="badge badge-urgent">Acil</span></td>
+                            <td><span class="badge badge-approved">Onaylandı</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-slate-700"></div>
+                                    <span class="text-sm">Zeynep A.</span>
+                                </div>
+                            </td>
+                            <td class="text-sm text-slate-400">2 Şubat 2026</td>
+                            <td class="text-right">
+                                <button class="p-1 hover:bg-slate-700 rounded">
+                                    <span class="material-symbols-outlined text-sm text-slate-400">more_vert</span>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr onclick="openModal('taskDetailModal')">
+                            <td>
+                                <input
+                                    class="size-5 rounded border-slate-700 bg-transparent text-primary focus:ring-primary cursor-pointer"
+                                    type="checkbox" onclick="event.stopPropagation()" />
+                            </td>
+                            <td>
+                                <p class="text-sm font-medium text-white">Denetim dosyası için elektronik yerleşimini
+                                    belgele</p>
+                                <p class="text-xs text-slate-500 mt-1">Dökümanları göster</p>
+                            </td>
+                            <td><span class="badge badge-medium">Orta</span></td>
+                            <td><span class="badge badge-pending">Beklemede</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-slate-700"></div>
+                                    <span class="text-sm">Cem Y.</span>
+                                </div>
+                            </td>
+                            <td class="text-sm text-slate-400">5 Şubat 2026</td>
+                            <td class="text-right">
+                                <button class="p-1 hover:bg-slate-700 rounded">
+                                    <span class="material-symbols-outlined text-sm text-slate-400">more_vert</span>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr onclick="openModal('taskDetailModal')">
+                            <td>
+                                <input checked
+                                    class="size-5 rounded border-slate-700 bg-transparent text-primary focus:ring-primary cursor-pointer"
+                                    type="checkbox" onclick="event.stopPropagation()" />
+                            </td>
+                            <td>
+                                <p class="text-sm font-medium text-white line-through text-slate-500">Yedek parça
+                                    kutusunu düzenle</p>
+                                <p class="text-xs text-slate-500 mt-1">Tekerlekler ve kayışlar</p>
+                            </td>
+                            <td><span class="badge badge-medium">Orta</span></td>
+                            <td><span class="badge badge-rejected">Reddedildi</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-slate-700"></div>
+                                    <span class="text-sm">Burak T.</span>
+                                </div>
+                            </td>
+                            <td class="text-sm text-slate-400">1 Şubat 2026</td>
+                            <td class="text-right">
+                                <button class="p-1 hover:bg-slate-700 rounded">
+                                    <span class="material-symbols-outlined text-sm text-slate-400">more_vert</span>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr onclick="openModal('taskDetailModal')">
+                            <td>
+                                <input
+                                    class="size-5 rounded border-slate-700 bg-transparent text-primary focus:ring-primary cursor-pointer"
+                                    type="checkbox" onclick="event.stopPropagation()" />
+                            </td>
+                            <td>
+                                <p class="text-sm font-medium text-white">Robot kablo yönetim sistemini iyileştir</p>
+                                <p class="text-xs text-slate-500 mt-1">Elektrik güvenliği için önemli</p>
+                            </td>
+                            <td><span class="badge badge-medium">Orta</span></td>
+                            <td><span class="badge badge-approved">Devam Ediyor</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-slate-700"></div>
+                                    <span class="text-sm">Deniz S.</span>
+                                </div>
+                            </td>
+                            <td class="text-sm text-slate-400">7 Şubat 2026</td>
+                            <td class="text-right">
+                                <button class="p-1 hover:bg-slate-700 rounded">
+                                    <span class="material-symbols-outlined text-sm text-slate-400">more_vert</span>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr onclick="openModal('taskDetailModal')">
+                            <td>
+                                <input
+                                    class="size-5 rounded border-slate-700 bg-transparent text-primary focus:ring-primary cursor-pointer"
+                                    type="checkbox" onclick="event.stopPropagation()" />
+                            </td>
+                            <td>
+                                <p class="text-sm font-medium text-white">Scouting uygulaması için veri tabanı şeması
+                                    tasarla</p>
+                                <p class="text-xs text-slate-500 mt-1">Yazılım ekibi</p>
+                            </td>
+                            <td><span class="badge badge-low">Düşük</span></td>
+                            <td><span class="badge badge-pending">Beklemede</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-slate-700"></div>
+                                    <span class="text-sm">Ayşe M.</span>
+                                </div>
+                            </td>
+                            <td class="text-sm text-slate-400">10 Şubat 2026</td>
+                            <td class="text-right">
+                                <button class="p-1 hover:bg-slate-700 rounded">
+                                    <span class="material-symbols-outlined text-sm text-slate-400">more_vert</span>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Task Detail Modal -->
+    <div id="taskDetailModal" class="modal-backdrop">
+        <div class="modal-content p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-white">Görev Detayı</h3>
+                <button onclick="closeModal('taskDetailModal')" class="p-2 hover:bg-slate-800 rounded-lg">
+                    <span class="material-symbols-outlined text-slate-400">close</span>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <h4 class="text-lg font-semibold text-white">Aktarma organı dişli oranını sabitle</h4>
+                    <p class="text-sm text-slate-400 mt-2">Antrenman öncesi acil kalibrasyon gerekli. Motor çıkışı ile
+                        tekerlekler arasındaki dişli oranını kontrol et ve optimize et.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold mb-2">Öncelik</p>
+                        <span class="badge badge-urgent">Acil</span>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold mb-2">Durum</p>
+                        <span class="badge badge-pending">Beklemede</span>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold mb-2">Atanan</p>
+                        <p class="text-sm text-white">Ali K. - Mekanik</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold mb-2">Bitiş Tarihi</p>
+                        <p class="text-sm text-white">3 Şubat 2026</p>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-500 uppercase font-semibold mb-3">Yorumlar</p>
+                    <div class="space-y-3">
+                        <div class="flex gap-3">
+                            <div class="size-8 rounded-full bg-slate-700 shrink-0"></div>
+                            <div class="flex-1">
+                                <p class="text-sm text-white font-semibold">Metehan S.</p>
+                                <p class="text-xs text-slate-400 mt-1">Bu görev kritik öneme sahip. Bugün bitirilmesi
+                                    gerekiyor.</p>
+                                <p class="text-[10px] text-slate-500 mt-1">2 saat önce</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="size-8 rounded-full bg-slate-700 shrink-0"></div>
+                            <div class="flex-1">
+                                <p class="text-sm text-white font-semibold">Ali K.</p>
+                                <p class="text-xs text-slate-400 mt-1">Parçalar sipariş edildi, yarın başlıyorum.</p>
+                                <p class="text-[10px] text-slate-500 mt-1">1 saat önce</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Task Modal -->
+    <div id="newTaskModal" class="modal-backdrop">
+        <div class="modal-content p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-white">Yeni Görev Oluştur</h3>
+                <button onclick="closeModal('newTaskModal')" class="p-2 hover:bg-slate-800 rounded-lg">
+                    <span class="material-symbols-outlined text-slate-400">close</span>
+                </button>
+            </div>
+            <form class="space-y-4">
+                <div class="form-group">
+                    <label class="form-label">Görev Başlığı</label>
+                    <input class="form-input" placeholder="Görev başlığını girin" type="text" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Açıklama</label>
+                    <textarea class="form-textarea" placeholder="Görev detaylarını girin" rows="3"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Öncelik</label>
+                        <select class="form-select">
+                            <option>Düşük</option>
+                            <option>Orta</option>
+                            <option>Acil</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Durum</label>
+                        <select class="form-select">
+                            <option>Beklemede</option>
+                            <option>Devam Ediyor</option>
+                            <option>Onaylandı</option>
+                            <option>Reddedildi</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Alt Takım</label>
+                        <select class="form-select">
+                            <option>Mekanik</option>
+                            <option>Yazılım</option>
+                            <option>Elektrik</option>
+                            <option>Scouting</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Bitiş Tarihi</label>
+                        <input class="form-input" type="date" />
+                    </div>
+                </div>
+                <div class="flex gap-3 justify-end pt-4">
+                    <button type="button" onclick="closeModal('newTaskModal')" class="btn btn-secondary">İptal</button>
+                    <button type="submit" class="btn btn-primary">Görev Oluştur</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/navigation.js"></script>
+</body>
+
+</html>
